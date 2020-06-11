@@ -13,7 +13,20 @@ Few Patterns used in our project
 
 We used Spring Cloud which helps develop app which is cloud ready.
 
-1. Service Discovery (consul).
+0. Pattern: Microservice Architecture (Application architecture patterns)
+
+Problem: What’s the application’s deployment architecture?
+Solution: Define an architecture that structures the application as a set of loosely coupled, collaborating services.  
+
+Each service is:
+
+a. Highly maintainable and testable - enables rapid and frequent development and deployment
+b. Loosely coupled with other services - enables a team to work independently the majority of time on their service(s) without being impacted by changes to other services and without affecting other services
+c. Independently deployable - enables a team to deploy their service without having to coordinate with other teams
+Capable of being developed by a small team - essential for high productivity by avoiding the high communication head of large teams
+d. Services communicate using either synchronous protocols such as HTTP/REST or asynchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using the Saga pattern.
+
+1. Service Discovery (consul). (discovery)
 
 problem :  How does the client of a service-the API gateway or another service-discover the location of a service instance?
 
@@ -26,13 +39,13 @@ Problem: How to communicate the identity of the requestor to the services that h
 
 Solution : The API Gateway authenticates the request and passes an access token (e.g. JSON Web Token) that securely identifies the requestor in each request to the services. A service can include the access token in requests it makes to other services.
 
-3. Pattern: API Gateway (Zuul)
+3. Pattern: API Gateway (Zuul) ( Communication)
 
 Problem: How do the clients of a Microservices-based application access the individual services?
 
 Solution: Implement an API gateway that is the single entry point for all clients. The API gateway handles requests in one of two ways. Some requests are simply proxied/routed to the appropriate service. It handles other requests by fanning out to multiple services.
 
-4. Pattern: Circuit Breaker (Hystrix)
+4. Pattern: Circuit Breaker (Hystrix) 
 
 Problem : How to prevent a network or service failure from cascading to other services?
 
