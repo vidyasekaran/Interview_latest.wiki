@@ -2,7 +2,7 @@ Idea of this page is have all interview related in one place.
 
 1. MicroServices Patterns 
 2. 12 Factor Authentication
-3. Spring Boot and Spring Cloud
+3. Spring Boot and Spring Cloud (https://spring.io/projects/spring-boot, https://spring.io/projects/spring-cloud-consul)
 4. Java 8,9,10 etc
 5. AWS
 6. Docker, Kuberntetes
@@ -88,4 +88,8 @@ There are various ways of deploying a service instance on a shared host includin
 Deploy each service instance as a JVM process. For example, a Tomcat or Jetty instances per service instance.
 Deploy multiple service instances in the same JVM. For example, as web applications or OSGI bundles.
 
+12. Pattern: Database per service
+
+Problem: What’s the database architecture in a microservices application?
+Solution : Keep each microservice’s persistent data private to that service and accessible only via its API. A service’s transactions only involve its database.
 
