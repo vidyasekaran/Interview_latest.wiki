@@ -1,5 +1,11 @@
+Idea of this page is have all interview related in one place.
 
-MicroServices Patterns 
+1. MicroServices Patterns 
+2. 12 Factor Authentication
+3. Spring Boot and Spring Cloud
+4. Java 8,9,10 etc
+5. AWS
+6. Docker, Kuberntetes
 
 https://microservices.io/patterns/microservices.html
 
