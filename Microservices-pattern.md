@@ -51,6 +51,7 @@ Database per service
 Multiple service instances per host
 
 1. Service Discovery (consul). (discovery)
+https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
 
 problem :  How does the client of a service-the API gateway or another service-discover the location of a service instance?
 
