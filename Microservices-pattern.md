@@ -3,18 +3,52 @@ https://microservices.io/patterns/microservices.html
 
 We used Spring Cloud which helps develop app which is cloud ready.
 
-0. Pattern: Microservice Architecture (Application architecture patterns)
+What is Microservices? ( https://microservices.io/)
+
+Microservices - also known as the microservice architecture - is an architectural style that structures an application as a collection of services that are
+
+a) Loosely coupled
+b) Highly maintainable and testable
+c) Independently deployable
+d) Organized around business capabilities
+e) Owned by a small team
+
+The microservice architecture enables the rapid, frequent and reliable delivery of large, complex applications. 
+It also enables an organization to evolve its technology stack.
+
+
+Pattern: Microservice Architecture (Application architecture patterns)
 
 Problem: What’s the application’s deployment architecture?
+
 Solution: Define an architecture that structures the application as a set of loosely coupled, collaborating services.  
 
 Each service is:
 
-a. Highly maintainable and testable - enables rapid and frequent development and deployment
+a. Highly maintainable and testable - enables rapid and frequent development and deployment.
+
 b. Loosely coupled with other services - enables a team to work independently the majority of time on their service(s) without being impacted by changes to other services and without affecting other services
+
 c. Independently deployable - enables a team to deploy their service without having to coordinate with other teams
-Capable of being developed by a small team - essential for high productivity by avoiding the high communication head of large teams
-d. Services communicate using either synchronous protocols such as HTTP/REST or asynchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using the Saga pattern.
+Capable of being developed by a small team - essential for high productivity by avoiding the high communication head of large teams.
+
+d. Services communicate using either synchronous protocols such as HTTP/REST or asynchronous protocols such as AMQP. 
+
+Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using the Saga pattern.
+
+For this Microservice application to function we need many components which are descried as patterns which are:
+
+Service Discovery (consul,eureka). (discovery)
+API Gateway (Zuul) ( Communication)
+Access Token (JWT Token handled in Zuul gateway)
+Circuit Breaker (Hystrix)
+Externalized configuration 
+Exception tracking @Controller Advice AOP)
+Log aggregation (@Controller Advice AOP used,logback, spring cloud slueth (provide traceid,spanid)
+Health Check API (Spring Boot Actuator)
+Decompose by business capability
+Database per service
+Multiple service instances per host
 
 1. Service Discovery (consul). (discovery)
 
