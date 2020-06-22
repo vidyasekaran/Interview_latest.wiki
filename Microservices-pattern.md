@@ -38,17 +38,17 @@ Services can be developed and deployed independently of one another. Each servic
 
 For this Microservice application to function we need many components which are descried as patterns which are:
 
-Service Discovery (consul,eureka). (discovery)
-API Gateway (Zuul) ( Communication)
-Access Token (JWT Token handled in Zuul gateway)
-Circuit Breaker (Hystrix)
-Externalized configuration 
-Exception tracking @Controller Advice AOP)
-Log aggregation (@Controller Advice AOP used,logback, spring cloud slueth (provide traceid,spanid)
-Health Check API (Spring Boot Actuator)
-Decompose by business capability
-Database per service
-Multiple service instances per host
+1.Service Discovery (consul,eureka). (discovery)
+2.API Gateway (Zuul) ( Communication)
+3.Access Token (JWT Token handled in Zuul gateway)
+4.Circuit Breaker (Hystrix)
+5.Externalized configuration 
+6.Exception tracking @Controller Advice AOP)
+7.Log aggregation (@Controller Advice AOP used,logback, spring cloud slueth (provide traceid,spanid)
+8.Health Check API (Spring Boot Actuator)
+9.Decompose by business capability
+10.Database per service
+11.Multiple service instances per host
 
 1. Service Discovery (consul). (discovery)
 https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
@@ -65,12 +65,17 @@ Problem: How to communicate the identity of the requestor to the services that h
 Solution : The API Gateway authenticates the request and passes an access token (e.g. JSON Web Token) that securely identifies the requestor in each request to the services. A service can include the access token in requests it makes to other services.
 
 3. Pattern: API Gateway (Zuul) ( Communication)
+https://dzone.com/articles/how-to-build-an-api-gateway-with-netflix-zuul-spri
 
 Problem: How do the clients of a Microservices-based application access the individual services?
 
 Solution: Implement an API gateway that is the single entry point for all clients. The API gateway handles requests in one of two ways. Some requests are simply proxied/routed to the appropriate service. It handles other requests by fanning out to multiple services.
 
 4. Pattern: Circuit Breaker (Hystrix) 
+https://dzone.com/articles/circuit-breaker-design-pattern-using-netflix-hystr
+
+Netflix Hystrix allows us to introduce fault tolerance and latency tolerance by isolating failure and by preventing them from cascading into the other part of the system building a more robust distributed application. Netflix also provides a feature to monitor all of the services within the distributed application boundary.
+
 
 Problem : How to prevent a network or service failure from cascading to other services?
 
@@ -84,7 +89,7 @@ Solution : Define services corresponding to business capabilities. A business ca
 
 e.g.
 
-6. Pattern: Log aggregation (@Controller Advice AOP used,logback, spring cloud slueth (provide traceid,spanid).
+6. Pattern: Log aggregation (@Controller Advice AOP used, logback, spring cloud slueth (provide traceid,spanid).
 
 Problem: How to understand the behavior of an application and troubleshoot problems?
 
