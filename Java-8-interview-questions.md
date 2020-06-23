@@ -23,7 +23,9 @@ Java 8 features
 
 ----
 
-Functional programming - With functional programming, the new concepts were defined: pure function and higher-order function.
+Functional programming - With functional programming, the new concepts were defined: 
+
+pure function and higher-order function.
 
 i) A function is a pure function if for the same input parameters, the return value must always be the same.
 
