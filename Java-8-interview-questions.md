@@ -19,7 +19,7 @@ Java 8 features
 
 6.Type inference used in lambda and method reference.
 
-7. Async operation - CompletableFuture future.
+7.Async operation - CompletableFuture future.
 
 ----
 
