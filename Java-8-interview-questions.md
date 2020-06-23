@@ -1,4 +1,4 @@
-https://www.geeksforgeeks.org/lambda-expressions-java-8/
+https://www.geeksforgeeks.org/stream-in-java/#:~:text=A%20stream%20is%20a%20sequence,Arrays%20or%20I%2FO%20channels.
 https://www.cognizantsoftvision.com/blog/functional-programming-within-java-part-1/
 https://github.com/vidyasekaran/interview/wiki/Java--cloud---microservices---docker
 https://www.journaldev.com/2752/java-8-interface-changes-static-method-default-method
@@ -26,9 +26,15 @@ Java 8 features
 Functional programming - Functional programming is based on mathematical functions. With functional programming, the new concepts were defined:  pure function and higher-order function.
 
 i) A function is a pure function if for the same input parameters, the return value must always be the same.
-
 ii) A function is a higher-order function if it can take a function as parameter or return a function. For instance Collections.sort(List<T> list, Comparator<? super T> c) is a higher-order function because we can pass a comparator to the sort method using a lambda function. We will see, in the following, what a lambda function is.
 
+-- We focus on the functionality as to what need to be done instead of how to do it.
+
+List<String> names = Arrays.asList("Alex", "Charles", "Brian", "David");
+//Natural order
+Collections.sort(names);    //[Alex, Brian, Charles, David]
+//Reverse order
+Collections.sort(names, Collections.reverseOrder());    [David, Charles, Brian, Alex]   
 
 Java 8 is the first version of Java that supports this programming paradigm. The new concepts introduced starting with java 8 and which make possible the functional programming in Java are:
 
@@ -40,15 +46,52 @@ An example is java.lang.Runnable.
 Lambda expression syntax:
 (parameters) -> { statements };
 
-3.Stream api - First of all, please note that "Streams are not collections". java.util.stream is introduced to process elements in sequence. Streams are wrappers for collections and arrays. They wrap an existing collection to support operations expressed with lambdas, so you specify what you want to do, not how to do it. 
+3.Stream api - First of all, please note that "Streams are not collections". Introduced in Java 8, the Stream API is used to process collections of objects. A stream is a sequence of objects that supports various methods which can be pipelined to produce the desired result.
+
+The features of Java stream are –
+
+A stream is not a data structure instead it takes input from the Collections, Arrays or I/O channels.
+Streams don’t change the original data structure, they only provide the result as per the pipelined methods.
+Each intermediate operation is lazily executed and returns a stream as a result, hence various intermediate operations can be pipelined. Terminal operations mark the end of the stream and return the result.
 
 Java 8 Stream intermediate operations return another Stream which allows you to call multiple operations in a form of a query. Stream intermediate operations do not get executed until a terminal operation is invoked. All Intermediate operations are lazy, so they’re not executed until a result of a processing is actually needed. Traversal of the Stream does not begin until the terminal operation of the pipeline is executed.
+
+Structure of stream   source - intermediate  - terminal 
 
 Here is the list of all Stream intermediate operations:
 filter() map() flatMap() distinct() sorted() peek() limit() skip()
 
-4. Optional class to avoid nullpointers- Optionals are not functional interfaces, instead it's a nifty utility to prevent NullPointerException.
+Intermediate Operations:
 
+
+map: The map method is used to returns a stream consisting of the results of applying the given function to the elements of this stream.
+List number = Arrays.asList(2,3,4,5);
+List square = number.stream().map(x->x*x).collect(Collectors.toList());
+filter: The filter method is used to select elements as per the Predicate passed as argument.
+List names = Arrays.asList("Reflection","Collection","Stream");
+List result = names.stream().filter(s->s.startsWith("S")).collect(Collectors.toList());
+sorted: The sorted method is used to sort the stream.
+List names = Arrays.asList("Reflection","Collection","Stream");
+List result = names.stream().sorted().collect(Collectors.toList());
+
+
+Terminal Operations:
+
+collect: The collect method is used to return the result of the intermediate operations performed on the stream.
+List number = Arrays.asList(2,3,4,5,3);
+Set square = number.stream().map(x->x*x).collect(Collectors.toSet());
+forEach: The forEach method is used to iterate through every element of the stream.
+List number = Arrays.asList(2,3,4,5);
+number.stream().map(x->x*x).forEach(y->System.out.println(y));
+reduce: The reduce method is used to reduce the elements of a stream to a single value.
+The reduce method takes a BinaryOperator as a parameter.
+
+List number = Arrays.asList(2,3,4,5);
+int even = number.stream().filter(x->x%2==0).reduce(0,(ans,i)-> ans+i);
+
+Here ans variable is assigned 0 as the initial value and i is added to it .
+
+4. Optional class to avoid nullpointers- Optionals are not functional interfaces, instead it's a nifty utility to prevent NullPointerException.
 
 5. Default methods in interfaces
 
