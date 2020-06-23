@@ -6,12 +6,19 @@ https://www.journaldev.com/2752/java-8-interface-changes-static-method-default-m
 Java 8 features
 
 1.Functional programming
+
 2.Lambda expressions.
+
 3.Stream api.
+
 4.Optional class to avoid nullpointers.
+
 5.Default methods in interfaces.
+
 6.Static methods in interfaces.
+
 6.Type inference used in lambda and method reference.
+
 7. Async operation - CompletableFuture future.
 
 ----
