@@ -2,6 +2,8 @@ https://www.geeksforgeeks.org/stream-in-java/#:~:text=A%20stream%20is%20a%20sequ
 https://www.cognizantsoftvision.com/blog/functional-programming-within-java-part-1/
 https://github.com/vidyasekaran/interview/wiki/Java--cloud---microservices---docker
 https://www.journaldev.com/2752/java-8-interface-changes-static-method-default-method
+https://www.journaldev.com/13121/java-9-features-with-examples
+
 
 Java 8 features
 
@@ -113,4 +115,15 @@ The flatMap operation takes a function that conceptually wants to consume one va
 source : https://www.java2novice.com/java_interview_questions/java-8-map-flatmap-differences/
 
 https://www.java2novice.com/java_interview_questions/java-8-closure-lambda-diff/
+
+Java 9 Features
+
+Java 9 REPL (JShell)
+Factory Methods for Immutable List, Set, Map and Map.Entry - List immutableList = List.of();
+
+jshell> Map nonemptyImmutableMap = Map.of(1, "one", 2, "two", 3, "three")
+
+Java 9 Module System
+
+
 
