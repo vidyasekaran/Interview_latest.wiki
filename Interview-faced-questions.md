@@ -27,3 +27,5 @@ How relationship is injected in spring dependency injection
 How do u invoke microservices from one pod to another - Zulu gateway, service 
 discovery and registration explained.
 
+Logging and monitoring in microservices
+
