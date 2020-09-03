@@ -1,4 +1,4 @@
-https://www.baeldung.com/the-persistence-layer-with-spring-data-jpa
+https://www.baeldung.com/the-persistence-layer-with-spring-data-jpa and https://www.javaguides.net/2018/11/spring-repository-annotation.html
 
 As we discussed in an earlier article, the DAO layer usually consists of a lot of boilerplate code that can and should be simplified. The advantages of such a simplification are many: a decrease in the number of artifacts that we need to define and maintain, consistency of data access patterns and consistency of configuration.
 
@@ -22,5 +22,34 @@ public class PersistenceConfig {
     <version>1.4.200</version>
 </dependency>
 
+4. Define repository 
 
+@Repository
+interface UserRepository extends JpaRepository < User, Integer > {
+
+}
+
+5. Have domain object
+
+@Entity
+@Table
+class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int id;
+    private String name
+
+
+6. To save user in h2 db
+
+ @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public void saveUser(User user) {
+        userRepository.save(user);
+    }
+
+7.
 
