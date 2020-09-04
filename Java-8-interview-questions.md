@@ -25,6 +25,8 @@ Java 8 features
 
 7.Async operation - CompletableFuture future.
 
+8. Garbage collector in Java 8
+
 ----
 
 Functional programming - Functional programming is based on mathematical functions. With functional programming, the new concepts were defined:  pure function and higher-order function.
@@ -151,14 +153,37 @@ The list has 2 levels and consists of 3 small lists. After Flattening, it gets t
 [ 2, 3, 5, 7, 11, 13, 17, 19, 23 ] 
 
 
-Java 9 Features
+Garbage collector in Java 8
 
-Java 9 REPL (JShell)
-Factory Methods for Immutable List, Set, Map and Map.Entry - List immutableList = List.of();
+https://www.geeksforgeeks.org/types-of-jvm-garbage-collectors-in-java-with-implementation-details/#:~:text=Garbage%20collection%20is%20the%20mechanism,space%20consumed%20by%20unused%20objects.&text=Basically%20garbage%20collector%20use%20Mark,provides%20four%20different%20garbage%20collectors.
 
-jshell> Map nonemptyImmutableMap = Map.of(1, "one", 2, "two", 3, "three")
+a) Serial Garbage Collector: Single threaded freezes all other jvm application threads until gc completes
 
-Java 9 Module System
+java -XX:+UseSerialGC -jar GFGApplicationJar.java
 
+b) Parallel Garbage Collector: Parallel Garbage Collector is the default garbage collector in Java 8. 
+It is also known as Throughput collector. Parallel Garbage Collector is same as Serial Garbage Collector because Parallel Garbage Collector also freezes the running threads of the application while performing the garbage collection. 
 
+But the difference is, Parallel Garbage Collector uses multiple threads to perform cleaning of unused heap area. The advantage of using Garbage Collector as default GC is we can mention few attributes for the garbage collector, like
+
+How many threads, can garbage collector use to perform garbage collection
+java -XX:+UseParallelGC -XX:ParallelGCThreads=NumberOfThreads -jar GFGApplicationJar.java
+
+Maximum pause can garbage collector take while performing garbage collection Implementation:
+java -XX:+UseParallelGC -XX:MaxGCPauseMillis=SecInMillisecond -jar GFGApplicationJar.java
+
+c) CMS Garbage collector: CMS Garbage collector is known as concurrent mark-sweep garbage collector. This garbage collector uses multiple threads to scan the heap memory consistently to the mark objects that are unused and then sweep the marked objects. As we know, Serial garbage collector and Parallel garbage collector freeze the running threads of the application while performing the garbage collection. 
+
+But CMS Garbage collector will perform freezing of running threads i.e. application pause in two cases only:
+i) While performing the garbage collection, If there is a change in heap memory in parallel.
+ii) While marking the referenced objects in the old generation space.
+
+If we compare CMS collector with Parallel garbage collector, CMS collector uses more CPU to ensure better application throughput.
+java -XX:+UseParNewGC -jar GFGApplicationJar.java
+
+d) G1 Garbage Collector: Firstly G1 Garbage Collector is introduced in JDK 7. Initially, It was designed to provide better support for larger heap memory application. G1 Garbage Collector is the default garbage collection of Java 9.
+
+Unlike other collectors, the G1 collector partitions the heap space into multiple equal-sized regions. Basically it is mainly designed for an application having heap size greater than 4GB. It divides the heap area into multiple regions vary from 1MB to 32MB. While performing the garbage collection, G1 Garbage Collector mark the heap region which has objects that are in use throughout the heap. By the help of this garbage collector has the information about the regions that contains most use less objects and garbage collector first perform the garbage collection on that region only. Thats why it is known as G first garbage collector. G1 also does compact the free heap space just after garbage collection that makes G1 Garbage Collector better than other garbage collectors. G1 Garbage Collector is the default garbage collector of Java 9.
+
+java -XX:+UseG1GC -jar GFGApplicationJar.java
 
