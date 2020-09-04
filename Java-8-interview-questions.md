@@ -99,6 +99,30 @@ Here ans variable is assigned 0 as the initial value and i is added to it .
 
 4. Optional class to avoid nullpointers- Optionals are not functional interfaces, instead it's a nifty utility to prevent NullPointerException.
 
+without optional
+
+String[] words = new String[10];   
+        String word = words[5].toLowerCase();   
+        System.out.print(word); 
+
+result : Exception in thread "main" java.lang.NullPointerException
+
+With Optional
+
+String[] words = new String[10];   
+        Optional<String> checkNull =  
+                      Optional.ofNullable(words[5]);   
+        if (checkNull.isPresent()) {   
+            String word = words[5].toLowerCase();   
+            System.out.print(word);   
+        } else  
+            System.out.println("word is null");   
+    }   
+
+result : word is null
+
+
+
 5. Default methods in interfaces
 
 Java 8 introduces the “Default Method” or (Defender methods) feature, which allows the developer to add new methods to the interfaces without breaking their existing implementation. It provides the flexibility to allow interface to define implementation which will use as the default in a situation where a concrete class fails to provide an implementation for that method.
