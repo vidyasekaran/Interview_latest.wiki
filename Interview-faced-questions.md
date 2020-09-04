@@ -1,3 +1,53 @@
+Interview questions asked in Emphasis
+
+. Table of Content in Software Architecture Diagram
+   My answer
+
+   1. Overall Architectural Diagram having different components, external systems, repository etc
+   2. Deployment Diagrams
+
+. Different Architecture explain - layered, mvc arch, pipes and filters (where will you use it spring integration)
+
+. difference between class associate, aggregation and composition with examples.
+
+. Microservices architecture patterns explain in detail with example as to why and need to use - service discovery, registration, circuit breaker, api gateway, cloud config.
+
+. explain backing service.
+
+. 12 factor explain - is it microservice practise or cloud practise its cloud
+
+. what is distributed tracing?
+
+. What is 4+1 view 
+
+. Different UML diagrams used class diagram, sequence diagrams, deployment diagrams
+
+. Technique used to develop extensible system (interface based design/abstract), 
+
+. What is Single Responsibility principle and usage
+
+. Difference between Kafka and other messaging system
+
+. When will you go for mongodb over oracle rdbms.
+
+. you have oracle and it has got ability to scale as you can add RAC's , how do mongo db support this for scalablity and fault tolerantance?
+
+. DB Table level slow how do u troubleshoot and how u fix it? query optimization, indexing, partitioning, sharing, sql query plan, materilized views. 
+
+. SQL Injection and how do u stop it
+
+. Authentication using JWT token - 3 parts, sha256 for encoding
+
+. how u exchange data securely - encrypt - then tell method to enrypt/decrypt method - public and private keys (encrypt using private key and use public key to decrypt).
+
+. how do u ensure system scalability at process level - horizontal and vertical scaling - i explained auto scaling (kubernetes)
+
+. how do u go about troubleshooting a figure out bottleneck in micro service arch.
+
+. security penetration testing?
+
+============================================================================
+
 https://sourcemaking.com/design_patterns/strategy
 
 Explain strategy pattern
