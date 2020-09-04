@@ -18,3 +18,8 @@ We used JWT for Authentication used with Spring Security with DB
 
 
 sample code : https://www.javainuse.com/spring/boot-jwt
+
+Jwts.builder().setClaims(claims).setSubject(subject).setIssuedAt(new Date(System.currentTimeMillis()))
+				.setExpiration(new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000))
+				.signWith(SignatureAlgorithm.HS512, secret).compact();
+	}
