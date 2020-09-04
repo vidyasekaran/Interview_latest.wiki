@@ -124,8 +124,6 @@ oldInterfaceImpl obj = new oldInterfaceImpl ();
 obj.newDefaultMethod();
 
 
-
-
 6. Static methods in interfaces.
 
 As mentioned above, the static methods in interface are similar to default method so we need not to implement them in the implementation classes. We can safely add them to the existing interfaces without changing the code in the implementation classes. Since these methods are static, we cannot override them in the implementation classes.
@@ -139,9 +137,17 @@ The map operation takes a Function, which is called for each value in the input 
 
 The flatMap operation takes a function that conceptually wants to consume one value and produce an arbitrary number of values.
 
-source : https://www.java2novice.com/java_interview_questions/java-8-map-flatmap-differences/
+https://www.geeksforgeeks.org/stream-flatmap-java-examples/
 
-https://www.java2novice.com/java_interview_questions/java-8-closure-lambda-diff/
+map() is used for transformation only, but flatMap() is used for both transformation and flattening.
+
+The list before flattening :
+
+[ [2, 3, 5], [7, 11, 13], [17, 19, 23] ]
+The list has 2 levels and consists of 3 small lists. After Flattening, it gets transformed into “one level” structure as shown :
+
+[ 2, 3, 5, 7, 11, 13, 17, 19, 23 ] 
+
 
 Java 9 Features
 
