@@ -3,7 +3,7 @@ https://www.cognizantsoftvision.com/blog/functional-programming-within-java-part
 https://github.com/vidyasekaran/interview/wiki/Java--cloud---microservices---docker
 https://www.journaldev.com/2752/java-8-interface-changes-static-method-default-method
 https://www.journaldev.com/13121/java-9-features-with-examples
-
+https://dzone.com/articles/interface-default-methods-java
 
 Java 8 features
 
@@ -97,7 +97,34 @@ Here ans variable is assigned 0 as the initial value and i is added to it .
 
 5. Default methods in interfaces
 
-Java 8 interface default methods will help us in avoiding utility classes, such as all the Collections class method can be provided in the interfaces itself.
+Java 8 introduces the “Default Method” or (Defender methods) feature, which allows the developer to add new methods to the interfaces without breaking their existing implementation. It provides the flexibility to allow interface to define implementation which will use as the default in a situation where a concrete class fails to provide an implementation for that method.
+
+https://dzone.com/articles/interface-default-methods-java
+
+public interface oldInterface {
+    public void existingMethod();
+    
+    default public void newDefaultMethod() {
+        System.out.println("New default method"
+              " is added in interface");
+    }
+}
+
+The following class will compile successfully in Java JDK 8:
+
+public class oldInterfaceImpl implements oldInterface {
+    public void existingMethod() {
+        // existing implementation is here…
+    }
+}
+
+//If you create an instance of oldInterfaceImpl:?
+oldInterfaceImpl obj = new oldInterfaceImpl ();
+// print “New default method add in interface”
+obj.newDefaultMethod();
+
+
+
 
 6. Static methods in interfaces.
 
