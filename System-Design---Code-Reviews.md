@@ -174,7 +174,7 @@ Design patterns, as name suggest, are solutions for most commonly (and frequentl
 
 3 types of design patterns exists and they are 
 
-i) Creational Design Pattern -
+i) Creational Design Pattern - Creational patterns often used in place of direct instantiation with constructors. They make the creation process more adaptable and dynamic. In particular, they can provide a great deal of flexibility about which objects are created, how those objects are created, and how they are initialized.
 
 Factory -Factory design pattern is most suitable when complex object creation steps are involved. To ensure that these steps are centralized and not exposed to composing classes.
 
@@ -183,13 +183,13 @@ https://howtodoinjava.com/design-patterns/creational/singleton-design-pattern-in
 
 3. Singleton with static block initialization
 
-ii) Structural Design Pattern -
+ii) Structural Design Pattern - Structural design patterns show us how to glue different pieces of a system together in a flexible and extensible fashion. These patterns help us guarantee that when one of the parts changes, the entire application structure does not need to change.
 
 Decorator - Decorator design pattern is used to add additional features or behaviors to a particular instance of a class, while not modifying the other instances of same class.
 
 Facade - Facade design pattern provide a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface that makes the subsystem easier to use.
 
-iii) Behavioural Design Pattern - 
+iii) Behavioral Design Pattern - Behavioral patterns abstract an action we want to take on the object or class that takes the action.
 
 Strategy	Strategy pattern is used where we choose a specific implementation of algorithm or task in run time – out of multiple other implementations for same task.
 
