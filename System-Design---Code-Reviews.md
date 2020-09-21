@@ -186,16 +186,26 @@ https://howtodoinjava.com/design-patterns/creational/singleton-design-pattern-in
 ii) Structural Design Pattern - Structural design patterns show us how to glue different pieces of a system together in a flexible and extensible fashion. These patterns help us guarantee that when one of the parts changes, the entire application structure does not need to change.
 
 Decorator - Decorator design pattern is used to add additional features or behaviors to a particular instance of a class, while not modifying the other instances of same class.
+https://dzone.com/articles/decorator-design-pattern-in-java
 
 Facade - Facade design pattern provide a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface that makes the subsystem easier to use.
 
 iii) Behavioral Design Pattern - Behavioral patterns abstract an action we want to take on the object or class that takes the action.
 
 Strategy	Strategy pattern is used where we choose a specific implementation of algorithm or task in run time – out of multiple other implementations for same task.
+https://www.journaldev.com/1754/strategy-design-pattern-in-java-example-tutorial
 
 Template method	Template method pattern defines the sequential steps to execute a multi-step algorithm and optionally can provide a default implementation as well (based on requirements).
 
 Chain of responsibility	Chain of responsibility design pattern gives more than one object an opportunity to handle a request by linking receiving objects together in form of a chain.
+
+Client doesn’t know which part of the chain will be processing the request and it will send the request to the first object in the chain. For example, in our program ATMDispenseChain is unaware of who is processing the request to dispense the entered amount.
+
+Each object in the chain will have it’s own implementation to process the request, either full or partial or to send it to the next object in the chain.
+
+Every object in the chain should have reference to the next object in chain to forward the request to, its achieved by java composition.
+
+
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 G) Code review checks
