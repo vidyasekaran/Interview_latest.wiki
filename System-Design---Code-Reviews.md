@@ -1,10 +1,15 @@
 System Design is the process of defining system architecture, modules, interfaces and the data for a system to satisfy the specified requirements.
 
 A) Object Oriented Principles
+
 B) Class Relationships (Association, Aggregation, Composition)
+
 C) SOLID Design Principles
+
 D) GOF Design Patterns
+
 E) JEE Design Patterns
+
 F) Code review checks
 
 
