@@ -168,7 +168,25 @@ Consider a user interface form with a button. When the button is clicked, an eve
 -------------------------------------------------------------------------------------------------------------------------------------------------
 D) GOF Design Patterns
 ----------------------
+https://howtodoinjava.com/gang-of-four-java-design-patterns/
 
+Design patterns, as name suggest, are solutions for most commonly (and frequently) occurred problems while designing a software.
+
+3 types of design patterns exists and they are 
+
+i) Creational Design Pattern -
+
+Factory -Factory design pattern is most suitable when complex object creation steps are involved. To ensure that these steps are centralized and not exposed to composing classes.
+
+SingleTon - Singleton enables an application to have one and only one instance of a class per JVM.
+https://howtodoinjava.com/design-patterns/creational/singleton-design-pattern-in-java/
+
+3. Singleton with static block initialization
+
+ii) Structural Design Pattern -
+
+
+iii) Behavioural Design Pattern - 
 
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
