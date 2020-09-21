@@ -10,6 +10,68 @@ D) UML diagrams (Sequence, Class etc)
 
 E) SOLID Design Principles
 
+https://deviq.com/single-responsibility-principle/
+
+i) Single Responsibility Principle - The Single Responsibility Principle (SRP) states that a class should have only one reason to change.
+The Single Responsibility Principle is closely related to the concepts of coupling and cohesion.  Coupling refers to how difficult to separate linked different aspects of an application are, while cohesion refers to how closely related the contents of a particular class or package may be
+
+If a class has poor cohesion, some part of it may change that only certain depending classes utilize, while the rest of it may remain unchanged.  Nonetheless, classes that depend on the class must all be retested as a result of the change, increasing the total surface area of the application that is affected by the change.  If instead the class were broken up into several, highly cohesive classes, each would be used by fewer other elements of the system, and so a change to any one of them would have a lesser impact on the total system.
+
+Some examples of responsibilities to consider that may need to be separated include:
+
+Persistence
+Validation
+Notification
+Error Handling
+Logging
+Class Selection / Instantiation
+Formatting
+Parsing
+Mapping
+
+
+ii) Open-Closed Principle - The Open-Closed Principle (OCP) states that software entities (classes, modules, methods, etc.) OpenClosedPrincipleshould be open for extension, but closed for modification.
+
+https://deviq.com/open-closed-principle/
+
+The simplest way to demonstrate this principle is to consider a method that does one thing. Let’s say it writes to a particular file, the name of which is hard-coded into the method. If the requirements change, and the filename now needs to be different in certain situations, we must open up the method to change the filename. If, on the other hand, the filename had been passed in as a parameter, we would be able to modify the behavior of this method without changing its source, keeping it closed to modification. The Open-Closed Principle can also be achieved in many other ways, including through the use of inheritance or through compositional design patterns like the Strategy pattern.
+
+
+iii) Liskov Substitution Principle - The Liskov Substitution Principle (LSP) states thatLiskovSubstitution subtypes must be substitutable for their base types. When this principle is violated, it tends to result in a lot of extra conditional logic scattered throughout the application, checking to see the specific type of an object. This duplicate, scattered code becomes a breeding ground for bugs as the application grows.
+
+https://deviq.com/liskov-substitution-principle/
+
+iv) The Interface Segregation Principle (ISP) - The Interface Segregation Principle (ISP) states that clients should not be forced to depend on methods that they do not use.  
+
+public interface IMembership
+{
+  bool Login(string username, string password);
+  void Logout(string username);
+  Guid Register(string username, string password, string email);
+  void ForgotPassword(string username);
+}
+
+
+Break into specialized interface like below
+
+public interface ILogin
+{
+  bool Login(string username, string password);
+  void Logout(string username);
+}
+ 
+public interface IMembership : ILogin
+{
+  Guid Register(string username, string password, string email);
+  void ForgotPassword(string username);
+}
+
+v) Dependency Inversion Principle - The Dependency Inversion Principle (DIP) states that high level modules should not depend on low level modules; both should depend on abstractions. Abstractions should not depend on details.  Details should depend upon abstractions
+
+https://deviq.com/dependency-inversion-principle/
+
+
+
 F) GOF Design Patterns
 
 G) JEE Design Patterns
