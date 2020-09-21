@@ -185,9 +185,17 @@ https://howtodoinjava.com/design-patterns/creational/singleton-design-pattern-in
 
 ii) Structural Design Pattern -
 
+Decorator - Decorator design pattern is used to add additional features or behaviors to a particular instance of a class, while not modifying the other instances of same class.
+
+Facade - Facade design pattern provide a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface that makes the subsystem easier to use.
 
 iii) Behavioural Design Pattern - 
 
+Strategy	Strategy pattern is used where we choose a specific implementation of algorithm or task in run time – out of multiple other implementations for same task.
+
+Template method	Template method pattern defines the sequential steps to execute a multi-step algorithm and optionally can provide a default implementation as well (based on requirements).
+
+Chain of responsibility	Chain of responsibility design pattern gives more than one object an opportunity to handle a request by linking receiving objects together in form of a chain.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 G) Code review checks
