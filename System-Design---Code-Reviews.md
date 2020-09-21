@@ -10,8 +10,11 @@ D) GOF Design Patterns
 
 E) JEE Design Patterns
 
-F) Code review checks
+F) Microservices Pattern
 
+G ) Code review checks
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
 
 A) Object Oriented Principles
 
@@ -210,7 +213,34 @@ Each object in the chain will have it’s own implementation to process the requ
 
 Every object in the chain should have reference to the next object in chain to forward the request to, its achieved by java composition.
 
+----------------------------------------------------------------------------------------------------------------------------------------------
+E) JEE Design Patterns (http://www.corej2eepatterns.com/)
 
+These pattern falls into 3 categories 
+
+i) Presentation Tier
+
+   a) Use a Front Controller as the initial point of contact for handling all related requests. The Front Controller centralizes control logic that might otherwise be duplicated, and manages the key request handling activities.
+
+   b) Use Service to Worker to centralize control and request handling to retrieve a presentation model before turning control over to the view. The view generates a dynamic response based on the presentation model. This uses front controller and accesses business delegates.
+
+
+ii) Business Tier
+
+  a) Service Locator - Use a Service Locator to implement and encapsulate service and component lookup. A Service Locator hides the implementation details of the lookup mechanism and encapsulates related dependencies.
+
+ b) Business Delegate - Use a Business Delegate to encapsulate access to a business service. The Business Delegate hides the implementation details of the business service, such as lookup and access mechanisms.
+
+ c) Session Facade - Use a Session Façade to encapsulate business-tier components and expose a coarse-grained service to remote clients. Clients access a Session Façade instead of accessing business components directly.
+
+
+iii) Integration Tier
+
+ a) Data Access Object - Use a Data Access Object to abstract and encapsulate all access to the persistent store. The Data Access Object manages the connection with the data source to obtain and store data.
+
+
+F)Microservices Pattern
+https://github.com/vidyasekaran/Interview_latest/wiki/Microservices-pattern
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 G) Code review checks
