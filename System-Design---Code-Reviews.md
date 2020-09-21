@@ -44,6 +44,12 @@ class Hand {
     private String type;
 }
 
+UML 
+
+Association  A---->B
+Composition  A-----<filled>B
+Aggregation  A-----<>B
+
 
 
 https://medium.com/@mari_azevedo/s-o-l-i-d-principles-what-are-they-and-why-projects-should-use-them-50b85e4aa8b6
