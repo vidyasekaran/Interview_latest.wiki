@@ -70,6 +70,15 @@ v) Dependency Inversion Principle - The Dependency Inversion Principle (DIP) sta
 
 https://deviq.com/dependency-inversion-principle/
 
+Example 1 : Consider a user interface form with a button. When the button is clicked, an event is fired. Within the event, a new instance of a Business Logic Layer (BLL) class is created, and one of its methods is called. Within the BLL class’s method, a new instance of a Data Access Layer (DAL) class is created, and one of its methods is called. This method in turn makes a database query.
+
+The result of this approach is that everything in the system is tightly coupled to the database.  The dependency tree goes UI -> BLL -> DAL -> DB, and these dependencies are transitive. 
+
+Example 2
+
+Consider a user interface form with a button. When the button is clicked, an event is fired. In response to the event, a private member of the form, whose type is simply an interface, has one of its methods called. The ‘new’ keyword is nowhere to be found in the click event handler. The implementation of the interface is provided when the form is created, through a process known as Dependency Injection
+
+
 
 
 F) GOF Design Patterns
