@@ -106,6 +106,27 @@ Tell some annotations in spring
 @Bean
 @service
 @component
-@Qualifier?
 
+@Qualifier- 
 
+In our application, we have two beans of Person type: Student and Manager. We use the @Qualifier annotation to distinguish between them.
+http://zetcode.com/springboot/qualifier/
+
+public interface Person {
+
+    String info();
+}
+
+@Component
+@Qualifier("student")
+public class Student implements Person {
+
+@Component
+@Qualifier("manager")
+public class Manager implements Person {
+
+When 2 different types of bean are available @Qualifier help to load the specific bean. Here student is instantiated instead of manager.
+
+@Autowired
+@Qualifier("student")
+private Person p1;
