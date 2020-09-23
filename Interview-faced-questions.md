@@ -100,5 +100,12 @@ How many microservices and how they communicate? Rest
 
 Elk architecture and how logs are published in queue and how it is pulled and processed by log back.
 
+Tell some annotations in spring
+@springbootapplication,
+@Autowired
+@Bean
+@service
+@component
+@Qualifier?
 
 
