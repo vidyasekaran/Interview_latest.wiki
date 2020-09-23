@@ -89,9 +89,16 @@ Infosys
 5. I want my site in my laptop to be registered in go daddy and i want public to access my site? what you do and how the flow goes here?
 6. Factory pattern, strategy pattern explained.
 
-
-
 when do u suggest using monolithic vs microservice.
+
+
+Standard Charted
+
+Perkin Elmer's overall architecture. Rabbitmq - api gateway, hystrix, eureka.
+
+How many microservices and how they communicate? Rest
+
+Elk architecture and how logs are published in queue and how it is pulled and processed by log back.
 
 
 
