@@ -177,6 +177,34 @@ The list has 2 levels and consists of 3 small lists. After Flattening, it gets t
 [ 2, 3, 5, 7, 11, 13, 17, 19, 23 ] 
 
 
+Date conversion in java
+
+https://www.quora.com/What-is-the-difference-between-format-and-parse-in-Java-date
+
+You probably mean dateformat.parse() and dateformat.format().
+
+dateformat.format() formats a java date object to a user readable string representation.
+
+If you have the string representation, you can use dateformat.parse() to get the Date object.
+
+See following code for example
+
+import java.text.SimpleDateFormat;
+import java.text.DateFormat; import java.util.Date;
+public class StringToDateExample1 {
+public static void main(String[] args)throws Exception {
+final Date originalDate = new Date(System.currentTimeMillis());
+final DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm:ss");
+
+//java date object to a user readable string representation String stringFormattedDate = df.format(originalDate);
+
+//If you have the string representation, you can use dateformat.parse() to get the Date object. Date parsedDateFromStringFormat = df.parse(stringFormattedDate);
+
+System.out.println(stringFormattedDate);
+
+}
+
+
 Garbage collector in Java 8
 
 https://www.geeksforgeeks.org/types-of-jvm-garbage-collectors-in-java-with-implementation-details/#:~:text=Garbage%20collection%20is%20the%20mechanism,space%20consumed%20by%20unused%20objects.&text=Basically%20garbage%20collector%20use%20Mark,provides%20four%20different%20garbage%20collectors.
@@ -210,4 +238,3 @@ d) G1 Garbage Collector: Firstly G1 Garbage Collector is introduced in JDK 7. In
 Unlike other collectors, the G1 collector partitions the heap space into multiple equal-sized regions. Basically it is mainly designed for an application having heap size greater than 4GB. It divides the heap area into multiple regions vary from 1MB to 32MB. While performing the garbage collection, G1 Garbage Collector mark the heap region which has objects that are in use throughout the heap. By the help of this garbage collector has the information about the regions that contains most use less objects and garbage collector first perform the garbage collection on that region only. Thats why it is known as G first garbage collector. G1 also does compact the free heap space just after garbage collection that makes G1 Garbage Collector better than other garbage collectors. G1 Garbage Collector is the default garbage collector of Java 9.
 
 java -XX:+UseG1GC -jar GFGApplicationJar.java
-
