@@ -68,3 +68,37 @@ f. Absolutely no code generation and no requirement for XML configuration.
 
 @EnableAutoConfiguration -  This annotation enables the magical auto-configuration feature of Spring Boot, which can automatically configure a lot of stuff for you.  For example, if HSQLDB is on your classpath, and you have not manually configured any database connection beans, then Spring Boot auto-configures an in-memory database.
 
+3. How to reload my changes on Spring Boot without having to restart server?
+https://www.javainuse.com/spring/SpringBootInterviewQuestions
+
+This can be achieved using DEV Tools. With this dependency any changes you save, the embedded tomcat will restart. Spring Boot has a Developer tools (DevTools) module which helps to improve the productivity of developers. One of the key challenge for the Java developers is to auto deploy the file changes to server and auto restart the server.
+
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-devtools</artifactId>
+  <optional>true</optional>
+</dependency> 
+
+4. What is Actuator in Spring Boot?
+
+Spring boot actuator is one of the important feature in spring boot framework. Spring boot actuator helps you to access the current state of the running application in production environment. There are several metrics that has to be checked and monitored in the production environment. Even some external applications may be using those services to trigger the alert message to concerned person. Actuator module exposes set of REST endpoints that can be directly accessed as a HTTP URL to check the status.
+
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+
+In the application.properties file, we need to disable the security for actuator endpoints.
+management.security.enabled = false
+
+If you want to use the separate port number for accessing the Spring boot actutator endpoints add the management port number in application.properties file.
+
+management.port = 9000
+
+ENDPOINTS	USAGE
+/metrics	To view the application metrics such as memory used, memory free, threads, classes, system uptime etc.
+/env	To view the list of Environment variables used in the application.
+/beans	To view the Spring beans and its types, scopes and dependency.
+/health	To view the application health
+/info	To view the information about the Spring Boot application.
+/trace	To view the list of Traces of your Rest endpoints.
