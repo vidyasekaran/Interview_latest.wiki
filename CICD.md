@@ -1,4 +1,4 @@
-In aws we can do cicd with aws codepipeline 
+cicd with aws codepipeline completed from in28minutes
 ( excerpts from Udemy section 13 of in28minutes course) 
 
 For each microservices project has Pom.xml, dockerfile, appspec.yml and buildspec.yml which has container build instructions in dockerfile, ecs deploy instructions in appspec.yml and buildspec.yml.
