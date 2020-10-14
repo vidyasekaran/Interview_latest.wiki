@@ -1,3 +1,12 @@
+
+
+Good docker I learnt from
+
+https://cognizant.udemy.com/course/docker-and-kubernetes-the-complete-guide/learn/lecture/11437124?start=0#content
+
+
+
+
 https://www.edureka.co/blog/interview-questions/docker-interview-questions/
 https://www.geeksforgeeks.org/virtualization-cloud-computing-types/
 https://hackernoon.com/what-is-containerization-83ae53a709a6
