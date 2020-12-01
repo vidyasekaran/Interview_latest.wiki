@@ -1,3 +1,77 @@
+# Docker in Action
+
+### docker help will display information about the basic syntax
+
+### docker help cp  - display a usage pattern 
+
+1. Creating and starting a new container
+
+docker run --detach --name web nginx:latest (Docker will install nginx:latest from the NGINX repository hosted on Docker Hub).
+
+2. docker run --interactive --tty --link web:web --name web_test busybox:latest /bin/sh
+
+--interactive option tells Docker to keep the standard input stream (stdin)
+--tty option tells Docker to allocate a virtual terminal for the container which willallow you to pass signals to the container
+
+From this shell you can run a command to verify that your web server is running correctly:
+wget -O - http://web:80/
+
+
+2.2.3 Listing, stopping, restarting, and viewing output of containers
+
+docker ps
+
+The best way to do that is to examine the logs for each container. Start with the web container:
+
+docker logs web
+
+2.3 Solved problems and the PID namespace
+
+docker run -d --name namespaceA busybox:latest /bin/sh -c "sleep 30000"
+docker run -d --name namespaceB busybox:latest /bin/sh -c "nc -l -p 0.0.0.0:80"
+
+docker exec namespaceA ps
+docker exec namespaceB ps 
+
+Command b above should generate a process list similar to the following:
+
+PID USER COMMAND
+ 1 root /bin/sh -c sleep 30000
+ 5 root sleep 30000
+ 6 root ps
+
+
+Command c above should generate a slightly different process list:
+
+PID USER COMMAND
+ 1 root /bin/sh -c nc -l -p 0.0.0.0:80
+ 7 root nc -l -p 0.0.0.0:80
+ 8 root ps
+
+In this example you use the docker exec command to run additional processes in a running container. In this case the command you use is called ps, which shows all the running processes and their PID. From the output it’s clear to see that each container has a process with PID 1.
+
+docker run --pid host busybox:latest ps   -- Should list all processes running on the computer
+
+2.4.1 Flexible container identification
+
+docker run -d --name webid nginx     - Create a container named "webid"
+docker run -d --name webid nginx     - Create another container named "webid"
+
+The second command here will fail with a conflict error: FATA[0000] Error response from daemon: Conflict. The name "webid" is already in use by container 2b5958ba6a00. You have to delete (or rename) that container to be able to reuse that name.
+
+docker rename webid webid-old  -  Rename the current web container to "webid-old"
+docker run -d --name webid nginx  - Create another container named "webid"
+
+
+docker run -d -p 80:80 --name lamp-test tutum/lamp
+
+You can see what processes are running inside this container by using the docker top command:
+
+docker top lamp-test
+
+
+
+
 
 
 Good docker I learnt from
