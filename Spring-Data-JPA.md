@@ -1,3 +1,8 @@
+Many to many db table relationships
+
+https://fmhelp.filemaker.com/help/18/fmp/en/index.html#page/FMP_Help/many-to-many-relationships.html
+
+
 https://www.baeldung.com/the-persistence-layer-with-spring-data-jpa and https://www.javaguides.net/2018/11/spring-repository-annotation.html
 
 As we discussed in an earlier article, the DAO layer usually consists of a lot of boilerplate code that can and should be simplified. The advantages of such a simplification are many: a decrease in the number of artifacts that we need to define and maintain, consistency of data access patterns and consistency of configuration.
