@@ -1,3 +1,11 @@
+Excerpts from Spring data jpa - Bharath Thippireddy
+
+downloaded postgres
+https://www.enterprisedb.com/postgresql-tutorial-resources-training?cid=48
+
+Spring data jpa reference
+https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#reference
+
 Many to many db table relationships
 
 https://fmhelp.filemaker.com/help/18/fmp/en/index.html#page/FMP_Help/many-to-many-relationships.html
