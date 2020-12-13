@@ -1,5 +1,10 @@
 Excerpts from Spring data jpa - Bharath Thippireddy
 
+Spring Data for Cassandra: A Complete Example
+https://medium.com/@aamine/spring-data-for-cassandra-a-complete-example-3c6f7f39fef9
+
+
+
 downloaded postgres
 https://www.enterprisedb.com/postgresql-tutorial-resources-training?cid=48
 
