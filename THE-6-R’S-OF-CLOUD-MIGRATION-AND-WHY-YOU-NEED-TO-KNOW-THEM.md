@@ -1,4 +1,4 @@
-https://txture.io/en/blog/6-Rs-cloud-migration-strategies
+**https://txture.io/en/blog/6-Rs-cloud-migration-strategies
 
 **Rehosting** - The virtual machine and the application that runs in are simply copied as-is to a cloud provider.
 
