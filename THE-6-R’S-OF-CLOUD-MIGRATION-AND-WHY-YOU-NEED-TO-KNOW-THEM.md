@@ -39,8 +39,8 @@ The application in scope involves secret information to be stored and hence the 
 demanding the sole control of yours. It is unlikely (still not impossible) that a public cloud data center 
 is the right candidate for your application. This is why you decide to keep the application as-is for now or for longer.
 
-### Repurchasing - Repurchasing (also called Replacing) is the strategy where the legacy application is fully replaced 
-by a SaaS-solution that provides the same or similar capabilities.
+### Repurchasing - Repurchasing (also called Replacing) is the strategy where the legacy 
+application is fully replaced by a SaaS-solution that provides the same or similar capabilities.
 
 **Example**
 
