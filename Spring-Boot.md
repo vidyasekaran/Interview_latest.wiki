@@ -20,7 +20,7 @@ e. Provide production-ready features such as metrics, auditing, health checks. Y
 
 https://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-features.html
 
-Spring Boot lets you externalize your configuration so that you can work with the same application code in different environments. You can use properties files, YAML files, environment variables, and command-line arguments to externalize configuration. Property values can be injected directly into your beans by using the @Value annotation, accessed through Spring’s Environment abstraction, or be bound to structured objects through @ConfigurationProperties.
+**Spring Boot lets you externalize** your configuration so that you can work with the same application code in different environments. You can use properties files, YAML files, environment variables, and command-line arguments to externalize configuration. Property values can be injected directly into your beans by using the @Value annotation, accessed through Spring’s Environment abstraction, or be bound to structured objects through **@ConfigurationProperties**.
 
 a. Command line arg : java -jar app.jar --name="Spring").
 
